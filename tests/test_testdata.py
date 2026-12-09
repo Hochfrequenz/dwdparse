@@ -1,5 +1,6 @@
 import hashlib
 import http.server
+import re
 import threading
 
 import pytest
@@ -139,9 +140,10 @@ def test_cached_name_is_original_filename(file_server, cache):
     assert fetch_file(entry, file_server.url, cache).name == 'a,b'
 
 
-def test_load_manifest_placeholder():
+def test_load_manifest_points_at_a_versioned_release():
     manifest = testdata.load_manifest()
-    assert manifest['base_url'].endswith('/v1/')
+    assert re.search(
+        r'/releases/download/v\d+\.\d+\.\d+/$', manifest['base_url'])
     assert isinstance(manifest['files'], list)
 
 

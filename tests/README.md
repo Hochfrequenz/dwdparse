@@ -8,8 +8,8 @@
 - Small fixtures (`tests/data/`): the full output of each parser is compared
   with a snapshot. Radar grids are summarised (shape, value range, hash).
 - Large files: real, full-size DWD files, frozen in the release assets of
-  [dwdparse-testdata](https://github.com/Hochfrequenz/dwdparse-testdata/releases/tag/v1)
-  (release `v1`) and pinned by SHA-256 in `testdata_manifest.json`. For each file the
+  [dwdparse-testdata](https://github.com/Hochfrequenz/dwdparse-testdata/releases/tag/v1.0.0)
+  (release `v1.0.0`) and pinned by SHA-256 in `testdata_manifest.json`. For each file the
   snapshot holds a digest: record count, one hash over all records, a
   per-field summary and the first and last records. These tests use the
   frozen real DWD station list instead of the five-station mock.
