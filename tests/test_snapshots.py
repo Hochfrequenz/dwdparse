@@ -44,6 +44,10 @@ SMALL_CASES = [
         {'lat': 10.1, 'lon': 20.2, 'height': 30.3,
          'station_name': 'Muenster'},
         id='current'),
+    # Without station keyword arguments, to pin their defaults
+    pytest.param(
+        CurrentObservationsParser, '10315-BEOB.csv', {},
+        id='current-defaults'),
     pytest.param(
         WindObservationsParser, 'observations_recent_FF_akt.zip', {},
         id='wind'),
