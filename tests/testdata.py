@@ -3,6 +3,7 @@
 The files are release assets of a separate repository and are pinned
 by URL and SHA-256 in ``testdata_manifest.json``.
 """
+import contextlib
 import hashlib
 import json
 import os
@@ -12,6 +13,7 @@ from pathlib import Path
 
 
 MANIFEST_PATH = Path(__file__).with_name('testdata_manifest.json')
+STATION_LIST = 'station_list.html'
 CHUNK_SIZE = 1024 * 1024
 OPT_OUT = (
     'Large-file tests need this file; '
@@ -95,3 +97,16 @@ def fetch_file(entry, base_url, cache, *, timeout=60):
             f'Cannot provide test file {entry["filename"]} from {url}: '
             f'{exc}. {OPT_OUT}') from exc
     return target
+
+
+@contextlib.contextmanager
+def frozen_stations(path):
+    """Use the station list at `path` for the ID mapping inside the block."""
+    from dwdparse.stations import _converter
+
+    saved = dict(_converter.dwd_to_wmo), dict(_converter.wmo_to_dwd)
+    try:
+        _converter.load(path)
+        yield
+    finally:
+        _converter.dwd_to_wmo, _converter.wmo_to_dwd = saved

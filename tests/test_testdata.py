@@ -148,3 +148,19 @@ def test_load_manifest_placeholder():
 def test_testdata_file_fixture_unknown_name(testdata_file):
     with pytest.raises(KeyError, match='nope.csv'):
         testdata_file('nope.csv')
+
+
+def test_frozen_stations_restores_previous_mapping(data_dir):
+    from dwdparse.stations import _converter
+
+    before = dict(_converter.dwd_to_wmo), dict(_converter.wmo_to_dwd)
+    path = data_dir / 'station_list.html'
+    with testdata.frozen_stations(path):
+        assert _converter.dwd_to_wmo != before[0]
+        assert _converter.wmo_to_dwd != before[1]
+    assert (_converter.dwd_to_wmo, _converter.wmo_to_dwd) == before
+
+    with pytest.raises(RuntimeError, match='boom'):
+        with testdata.frozen_stations(path):
+            raise RuntimeError('boom')
+    assert (_converter.dwd_to_wmo, _converter.wmo_to_dwd) == before

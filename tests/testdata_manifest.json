@@ -1,4 +1,181 @@
 {
   "base_url": "https://github.com/Hochfrequenz/dwdparse-testdata/releases/download/v1/",
-  "files": []
+  "files": [
+    {
+      "asset": "MOSMIX_L_2026120909.kmz",
+      "filename": "MOSMIX_L_2026120909.kmz",
+      "source_url": "https://opendata.dwd.de/weather/local_forecasts/mos/MOSMIX_L/all_stations/kml/MOSMIX_L_2026120909.kmz",
+      "retrieved_at": "2026-12-09T13:42:37Z",
+      "sha256": "1984ad42e1c8618cd6bf47d2763aed7af8c4c7967fab2a1df5e6d34d3b785d82",
+      "size": 85143874
+    },
+    {
+      "asset": "MOSMIX_S_2026120913_240.kmz",
+      "filename": "MOSMIX_S_2026120913_240.kmz",
+      "source_url": "https://opendata.dwd.de/weather/local_forecasts/mos/MOSMIX_S/all_stations/kml/MOSMIX_S_2026120913_240.kmz",
+      "retrieved_at": "2026-12-09T13:42:38Z",
+      "sha256": "4ff0a02ead1b5925a2c72578b13b69b435d748b9cd33f474d91754b57b23738e",
+      "size": 36056243
+    },
+    {
+      "asset": "Z__C_EDZW_20261209130000_bda01.synop_bufr_GER_999999_999999__MW_741.json.bz2",
+      "filename": "Z__C_EDZW_20261209130000_bda01,synop_bufr_GER_999999_999999__MW_741.json.bz2",
+      "source_url": "https://opendata.dwd.de/weather/weather_reports/synoptic/germany/json/Z__C_EDZW_20261209130000_bda01%2Csynop_bufr_GER_999999_999999__MW_741.json.bz2",
+      "retrieved_at": "2026-12-09T13:42:38Z",
+      "sha256": "7d25daea795a574f2e0918c943b7d14f84a355c83ad9a4b92870fe6d775f0c22",
+      "size": 712191
+    },
+    {
+      "asset": "composite_rv_20261209_1335.tar",
+      "filename": "composite_rv_20261209_1335.tar",
+      "source_url": "https://opendata.dwd.de/weather/radar/composite/rv/composite_rv_20261209_1335.tar",
+      "retrieved_at": "2026-12-09T13:42:39Z",
+      "sha256": "a23c4782716080fb29ed0f5a5429b5d845dcee28729d41145d7f0145f2983e7a",
+      "size": 12421120
+    },
+    {
+      "asset": "Z_CAP_C_EDZW_20261209133906_PVW_STATUS_PREMIUMDWD_COMMUNEUNION_MUL.zip",
+      "filename": "Z_CAP_C_EDZW_20261209133906_PVW_STATUS_PREMIUMDWD_COMMUNEUNION_MUL.zip",
+      "source_url": "https://opendata.dwd.de/weather/alerts/cap/COMMUNEUNION_DWD_STAT/Z_CAP_C_EDZW_20261209133906_PVW_STATUS_PREMIUMDWD_COMMUNEUNION_MUL.zip",
+      "retrieved_at": "2026-12-09T13:42:39Z",
+      "sha256": "ccc9d7ef98db5539da57128777243fd8993f9426e632bc1ffe44a156c9c3b836",
+      "size": 2077682
+    },
+    {
+      "asset": "10315-BEOB.csv",
+      "filename": "10315-BEOB.csv",
+      "source_url": "https://opendata.dwd.de/weather/weather_reports/poi/10315-BEOB.csv",
+      "retrieved_at": "2026-12-09T13:42:39Z",
+      "sha256": "c76210b1eea35860f0171a5d2c531109109d3bcfda901fcc79eab61390029b90",
+      "size": 7203
+    },
+    {
+      "asset": "10788-BEOB.csv",
+      "filename": "10788-BEOB.csv",
+      "source_url": "https://opendata.dwd.de/weather/weather_reports/poi/10788-BEOB.csv",
+      "retrieved_at": "2026-12-09T13:42:39Z",
+      "sha256": "f6d86c3dd3498e2aacfc625553973d662d34de4eccf4dc4af5bb2a699822cd02",
+      "size": 7208
+    },
+    {
+      "asset": "A191_-BEOB.csv",
+      "filename": "A191_-BEOB.csv",
+      "source_url": "https://opendata.dwd.de/weather/weather_reports/poi/A191_-BEOB.csv",
+      "retrieved_at": "2026-12-09T13:42:40Z",
+      "sha256": "9394707d2187918e751b1c604a7dc396e7d4267a263e6f734da1e121c3be998d",
+      "size": 7409
+    },
+    {
+      "asset": "A226_-BEOB.csv",
+      "filename": "A226_-BEOB.csv",
+      "source_url": "https://opendata.dwd.de/weather/weather_reports/poi/A226_-BEOB.csv",
+      "retrieved_at": "2026-12-09T13:54:05Z",
+      "sha256": "c4bd582ff8705a47d67452d2a4cb32a68a97e9c0afc62332cd17d70a42412272",
+      "size": 7339
+    },
+    {
+      "asset": "stundenwerte_FF_01766_19820101_20251231_hist.zip",
+      "filename": "stundenwerte_FF_01766_19820101_20251231_hist.zip",
+      "source_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/wind/historical/stundenwerte_FF_01766_19820101_20251231_hist.zip",
+      "retrieved_at": "2026-12-09T13:42:40Z",
+      "sha256": "c39ee37557f4a4fb7df790a7ac03f5aae9e55eb72a1237ddd971266eb1099aac",
+      "size": 1827393
+    },
+    {
+      "asset": "stundenwerte_N_01766_19891001_20251231_hist.zip",
+      "filename": "stundenwerte_N_01766_19891001_20251231_hist.zip",
+      "source_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/cloudiness/historical/stundenwerte_N_01766_19891001_20251231_hist.zip",
+      "retrieved_at": "2026-12-09T13:42:40Z",
+      "sha256": "2980af627e8387f30595935bb51bc5945cb69b8994bfe1e941917fbc1bd446ef",
+      "size": 980591
+    },
+    {
+      "asset": "stundenwerte_P0_01766_19891001_20251231_hist.zip",
+      "filename": "stundenwerte_P0_01766_19891001_20251231_hist.zip",
+      "source_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/pressure/historical/stundenwerte_P0_01766_19891001_20251231_hist.zip",
+      "retrieved_at": "2026-12-09T13:42:40Z",
+      "sha256": "783884ef48dd48100a8f381fea1b9ed892e8db59512c476175d8caabfef9139a",
+      "size": 1798752
+    },
+    {
+      "asset": "stundenwerte_RR_01766_19950901_20251231_hist.zip",
+      "filename": "stundenwerte_RR_01766_19950901_20251231_hist.zip",
+      "source_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/precipitation/historical/stundenwerte_RR_01766_19950901_20251231_hist.zip",
+      "retrieved_at": "2026-12-09T13:42:41Z",
+      "sha256": "2e667919d0ddb9a6411f7a2bfa75e17437be234c20ea16925b042e85d6bd9cf6",
+      "size": 795586
+    },
+    {
+      "asset": "stundenwerte_SD_01766_19891001_20250223_hist.zip",
+      "filename": "stundenwerte_SD_01766_19891001_20250223_hist.zip",
+      "source_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/sun/historical/stundenwerte_SD_01766_19891001_20250223_hist.zip",
+      "retrieved_at": "2026-12-09T13:42:41Z",
+      "sha256": "08ae6cda8c2c70017c85678cf0ef69aa96101b92da9c1461064a36a2f56814f8",
+      "size": 749372
+    },
+    {
+      "asset": "stundenwerte_TD_01766_19891001_20251231_hist.zip",
+      "filename": "stundenwerte_TD_01766_19891001_20251231_hist.zip",
+      "source_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/dew_point/historical/stundenwerte_TD_01766_19891001_20251231_hist.zip",
+      "retrieved_at": "2026-12-09T13:42:41Z",
+      "sha256": "92f1455b175f1557b951513bbfcbe624edfde1690f2460a09526843adf2d60d7",
+      "size": 1850893
+    },
+    {
+      "asset": "stundenwerte_TU_01766_19891001_20251231_hist.zip",
+      "filename": "stundenwerte_TU_01766_19891001_20251231_hist.zip",
+      "source_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/air_temperature/historical/stundenwerte_TU_01766_19891001_20251231_hist.zip",
+      "retrieved_at": "2026-12-09T13:42:42Z",
+      "sha256": "ac56de3d29e88648f4dfe14fd1314ee565d65a0ac75ad3d8350f88c2ee6dcf32",
+      "size": 1725210
+    },
+    {
+      "asset": "stundenwerte_VV_01766_19891001_20251231_hist.zip",
+      "filename": "stundenwerte_VV_01766_19891001_20251231_hist.zip",
+      "source_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/visibility/historical/stundenwerte_VV_01766_19891001_20251231_hist.zip",
+      "retrieved_at": "2026-12-09T13:42:42Z",
+      "sha256": "4d159ef740d69b34d6e6454eb6b02dbc61f4d12bcd0c2af8cdce9e9230d6eb3b",
+      "size": 1097476
+    },
+    {
+      "asset": "10minutenwerte_extrema_wind_01766_akt.zip",
+      "filename": "10minutenwerte_extrema_wind_01766_akt.zip",
+      "source_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/extreme_wind/recent/10minutenwerte_extrema_wind_01766_akt.zip",
+      "retrieved_at": "2026-12-09T13:42:42Z",
+      "sha256": "91345994aff810a157876ab9ee533e5ded454b61f7f0bce8ea1e7a148a90632b",
+      "size": 588887
+    },
+    {
+      "asset": "Meta_Daten_zehn_min_fx_01766.zip",
+      "filename": "Meta_Daten_zehn_min_fx_01766.zip",
+      "source_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/extreme_wind/meta_data/Meta_Daten_zehn_min_fx_01766.zip",
+      "retrieved_at": "2026-12-09T13:42:43Z",
+      "sha256": "5ce3ce7c9a0f8751d134c54ae451e4a7bf1642d29c0ba609ea1cfa4e416d5159",
+      "size": 9633
+    },
+    {
+      "asset": "10minutenwerte_SOLAR_04911_akt.zip",
+      "filename": "10minutenwerte_SOLAR_04911_akt.zip",
+      "source_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/solar/recent/10minutenwerte_SOLAR_04911_akt.zip",
+      "retrieved_at": "2026-12-09T13:42:43Z",
+      "sha256": "70af28a514faa18f973293277d1c13e1f0af770632340f4ec6faf2a4b51bb891",
+      "size": 91385
+    },
+    {
+      "asset": "Meta_Daten_zehn_min_sd_04911.zip",
+      "filename": "Meta_Daten_zehn_min_sd_04911.zip",
+      "source_url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/solar/meta_data/Meta_Daten_zehn_min_sd_04911.zip",
+      "retrieved_at": "2026-12-09T13:42:43Z",
+      "sha256": "88c8a3f1aa479901a4ae2ba18cbab6bac05d3e8436dbd8869f7c0190b13074af",
+      "size": 4526
+    },
+    {
+      "asset": "station_list.html",
+      "filename": "station_list.html",
+      "source_url": "https://www.dwd.de/DE/leistungen/klimadatendeutschland/statliste/statlex_html.html?view=nasPublication",
+      "retrieved_at": "2026-12-09T13:42:43Z",
+      "sha256": "4926bda03db77d16e0aab986cb105ad13fb5dde2ee00b578e79961e98fcd5af8",
+      "size": 5880529
+    }
+  ]
 }

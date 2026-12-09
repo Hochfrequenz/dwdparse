@@ -23,7 +23,8 @@ from dwdparse.parsers import (
     WindObservationsParser,
 )
 
-from .snapshot_utils import snapshot_form
+from .snapshot_utils import digest, snapshot_form
+from .testdata import STATION_LIST, load_manifest
 
 
 CAP_TEXT_PREFIXES = ('headline', 'description', 'instruction')
@@ -174,3 +175,175 @@ def test_every_parser_has_a_small_case():
     assert all_parser_classes() - covered - set(SMALL_EXEMPT) == set()
     assert set(SMALL_EXEMPT) <= all_parser_classes()
     assert not set(SMALL_EXEMPT) & covered
+
+
+def _large(case_id, parser_cls, filename, kwargs=None, extra=None):
+    """A large case; `extra` maps keyword arguments to manifest files."""
+    return pytest.param(
+        parser_cls, filename, kwargs or {}, extra or {},
+        id=case_id, marks=pytest.mark.large)
+
+
+# Same synthetic station parameters as the small `current` case
+CURRENT_KWARGS = _case('current')[2]
+
+LARGE_CASES = [
+    _large('mosmix-l', MOSMIXParser, 'MOSMIX_L_2026120909.kmz'),
+    _large('mosmix-s', MOSMIXParser, 'MOSMIX_S_2026120913_240.kmz'),
+    _large(
+        'synop', SYNOPParser,
+        'Z__C_EDZW_20261209130000_bda01,'
+        'synop_bufr_GER_999999_999999__MW_741.json.bz2'),
+    _large('radar', RadarParser, 'composite_rv_20261209_1335.tar'),
+    _large(
+        'cap', CAPParser,
+        'Z_CAP_C_EDZW_20261209133906_PVW_STATUS_PREMIUMDWD_'
+        'COMMUNEUNION_MUL.zip'),
+    _large(
+        'current-10315', CurrentObservationsParser, '10315-BEOB.csv',
+        CURRENT_KWARGS),
+    _large(
+        'current-10788', CurrentObservationsParser, '10788-BEOB.csv',
+        CURRENT_KWARGS),
+    # All values were missing ('---') at retrieval time; kept to pin the
+    # non-numeric station ID and all-missing paths
+    _large(
+        'current-A191', CurrentObservationsParser, 'A191_-BEOB.csv',
+        CURRENT_KWARGS),
+    _large(
+        'current-A226', CurrentObservationsParser, 'A226_-BEOB.csv',
+        CURRENT_KWARGS),
+    _large(
+        'wind', WindObservationsParser,
+        'stundenwerte_FF_01766_19820101_20251231_hist.zip'),
+    _large(
+        'cloud-cover', CloudCoverObservationsParser,
+        'stundenwerte_N_01766_19891001_20251231_hist.zip'),
+    _large(
+        'pressure', PressureObservationsParser,
+        'stundenwerte_P0_01766_19891001_20251231_hist.zip'),
+    _large(
+        'precipitation', PrecipitationObservationsParser,
+        'stundenwerte_RR_01766_19950901_20251231_hist.zip'),
+    _large(
+        'sunshine', SunshineObservationsParser,
+        'stundenwerte_SD_01766_19891001_20250223_hist.zip'),
+    _large(
+        'dew-point', DewPointObservationsParser,
+        'stundenwerte_TD_01766_19891001_20251231_hist.zip'),
+    _large(
+        'temperature', TemperatureObservationsParser,
+        'stundenwerte_TU_01766_19891001_20251231_hist.zip'),
+    _large(
+        'visibility', VisibilityObservationsParser,
+        'stundenwerte_VV_01766_19891001_20251231_hist.zip'),
+    _large(
+        'wind-gusts', WindGustsObservationsParser,
+        '10minutenwerte_extrema_wind_01766_akt.zip',
+        extra={'meta_path': 'Meta_Daten_zehn_min_fx_01766.zip'}),
+    # Station 01766 has had no solar data since 2025-02, so 04911 is used
+    _large(
+        'solar', SolarRadiationObservationsParser,
+        '10minutenwerte_SOLAR_04911_akt.zip',
+        extra={'meta_path': 'Meta_Daten_zehn_min_sd_04911.zip'}),
+]
+
+LARGE_EXEMPT = {
+    RADOLANParser: 'DWD no longer publishes DE1200_RV (checked 2026-12-09)',
+    **SMALL_EXEMPT,
+}
+
+
+def _is_cap_text(name):
+    return name.startswith(CAP_TEXT_PREFIXES)
+
+
+def _large_digest(parser_cls, filename, kwargs, extra, testdata_file):
+    kwargs = {
+        **kwargs, **{k: testdata_file(v) for k, v in extra.items()}}
+    opaque = _is_cap_text if parser_cls is CAPParser else ()
+    records = parser_cls().parse(testdata_file(filename), **kwargs)
+    return digest(records, opaque_fields=opaque)
+
+
+@pytest.mark.parametrize('parser_cls, filename, kwargs, extra', LARGE_CASES)
+def test_large_file_digest(
+        parser_cls, filename, kwargs, extra, testdata_file, real_stations,
+        snapshot):
+    result = _large_digest(
+        parser_cls, filename, kwargs, extra, testdata_file)
+    assert result == snapshot
+
+
+def _strings(value):
+    """Every string in `value`, unescaped, keys included."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            yield from _strings(key)
+            yield from _strings(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _strings(item)
+
+
+@pytest.mark.large
+def test_large_cap_snapshot_contains_no_warning_text(testdata_file):
+    (case,) = [p for p in LARGE_CASES if p.id == 'cap']
+    parser_cls, filename, kwargs, extra = case.values
+    records = parser_cls().parse(testdata_file(filename))
+    first = next(records)
+    records.close()
+    texts = [
+        value for name, value in first.items()
+        if _is_cap_text(name) and value
+    ]
+    assert texts
+    serialised = '\n'.join(_strings(
+        _large_digest(parser_cls, filename, kwargs, extra, testdata_file)))
+    for text in texts:
+        assert text not in serialised
+
+
+def test_every_parser_has_a_large_case():
+    covered = {param.values[0] for param in LARGE_CASES}
+    assert all_parser_classes() - covered - set(LARGE_EXEMPT) == set()
+    assert set(LARGE_EXEMPT) <= all_parser_classes()
+    assert not set(LARGE_EXEMPT) & covered
+
+
+def test_manifest_files_are_all_used():
+    used = {STATION_LIST}
+    for param in LARGE_CASES:
+        _, filename, _, extra = param.values
+        used.add(filename)
+        used.update(extra.values())
+    manifest = {entry['filename'] for entry in load_manifest()['files']}
+    assert manifest == used
+
+
+def _assert_mock_stations():
+    from dwdparse.stations import _converter
+
+    assert set(_converter.dwd_to_wmo) == {
+        'XXX', 'YYY', '01766', '04911', '05484'}
+    assert _converter.convert_to_dwd('10315') == '01766'
+
+
+# The three tests below check that `real_stations` does not leak into
+# other tests, whichever runs first
+def test_mock_stations_before_real_stations():
+    _assert_mock_stations()
+
+
+@pytest.mark.large
+def test_real_stations_loads_real_list(real_stations):
+    from dwdparse.stations import _converter
+
+    assert len(_converter.dwd_to_wmo) > 1000
+    assert _converter.convert_to_wmo('04896') == 'A191'
+
+
+def test_mock_stations_after_real_stations():
+    _assert_mock_stations()
