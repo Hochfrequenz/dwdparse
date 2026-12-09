@@ -28,7 +28,7 @@ Source = "https://github.com/jdemaeyer/dwdparse/"
 Tracker = "https://github.com/jdemaeyer/dwdparse/issues/"
 
 [dependency-groups]
-dev = ["pytest", "ruff"]
+dev = ["pyfive", "pytest", "ruff", "syrupy"]
 packaging = ["build", "twine"]
 
 [tool.setuptools]
