@@ -1,3 +1,4 @@
+import importlib
 import sys
 
 import pytest
@@ -142,6 +143,8 @@ def test_small_fixture_snapshot(
 
 def test_synop_json_fallback_matches_default_path(data_dir, monkeypatch):
     args = (*_case('synop'), data_dir)
+    # Fail loudly if the default path cannot use ijson
+    importlib.import_module('ijson')
     default = _parse(*args)
     with monkeypatch.context() as m:
         m.setitem(sys.modules, 'ijson', None)
@@ -153,6 +156,10 @@ def test_synop_json_fallback_matches_default_path(data_dir, monkeypatch):
 
 def test_radar_pyfive_fallback_matches_default_path(data_dir, monkeypatch):
     args = (*_case('radar'), data_dir)
+    # Fail loudly if the default path cannot use h5py, or the fallback
+    # cannot use pyfive
+    importlib.import_module('h5py')
+    importlib.import_module('pyfive')
     default = _parse(*args)
     with monkeypatch.context() as m:
         m.setitem(sys.modules, 'h5py', None)
