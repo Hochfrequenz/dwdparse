@@ -50,10 +50,10 @@ def _is_valid(path, entry):
         return False
 
 
-def _download(url, entry, directory, timeout):
-    """Download to a temporary file; return its path once verified."""
+def _download(url, entry, target, timeout):
+    """Download, verify and move into place at ``target``."""
     fd, tmp_name = tempfile.mkstemp(
-        dir=directory, prefix='.download-', suffix='.tmp')
+        dir=target.parent, prefix='.download-', suffix='.tmp')
     try:
         digest = hashlib.sha256()
         size = 0
@@ -71,13 +71,13 @@ def _download(url, entry, directory, timeout):
             raise ValueError(
                 f'SHA-256 mismatch: expected {entry["sha256"]}, '
                 f'got {digest.hexdigest()}')
+        os.replace(tmp_name, target)
     except BaseException:
         try:
             os.unlink(tmp_name)
         except OSError:
             pass
         raise
-    return tmp_name
 
 
 def fetch_file(entry, base_url, cache, *, timeout=60):
@@ -89,8 +89,7 @@ def fetch_file(entry, base_url, cache, *, timeout=60):
     url = base_url + entry['asset']
     try:
         cache.mkdir(parents=True, exist_ok=True)
-        tmp_name = _download(url, entry, cache, timeout)
-        os.replace(tmp_name, target)
+        _download(url, entry, target, timeout)
     except Exception as exc:
         raise TestDataError(
             f'Cannot provide test file {entry["filename"]} from {url}: '

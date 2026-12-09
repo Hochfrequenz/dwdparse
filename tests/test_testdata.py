@@ -78,9 +78,16 @@ def test_downloads_verifies_and_caches(file_server, cache):
 
 def test_checksum_mismatch_fails(file_server, cache):
     entry = _entry(sha256='0' * 64)
-    with pytest.raises(TestDataError, match='file.csv'):
+    with pytest.raises(TestDataError, match='SHA-256 mismatch'):
         fetch_file(entry, file_server.url, cache)
     assert list(cache.iterdir()) == []
+
+
+def test_failing_rename_removes_temporary_file(file_server, cache):
+    (cache / NAME).mkdir()
+    with pytest.raises(TestDataError, match=NAME):
+        fetch_file(_entry(), file_server.url, cache)
+    assert [p.name for p in cache.iterdir()] == [NAME]
 
 
 def test_size_mismatch_fails(file_server, cache):
