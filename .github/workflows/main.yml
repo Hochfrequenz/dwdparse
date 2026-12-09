@@ -29,6 +29,11 @@ jobs:
         run: uv sync --locked --all-extras --no-editable
       - name: Lint
         run: uv run --no-sync ruff check .
+      - name: Cache frozen test files
+        uses: actions/cache@v6
+        with:
+          path: .cache/testdata
+          key: testdata-${{ hashFiles('tests/testdata_manifest.json') }}
       - name: Test
         run: uv run --no-sync pytest
   # Guards the release: a package that does not build, or metadata/README that
