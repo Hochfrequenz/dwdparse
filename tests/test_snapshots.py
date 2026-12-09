@@ -21,6 +21,7 @@ from dwdparse.parsers import (
     VisibilityObservationsParser,
     WindGustsObservationsParser,
     WindObservationsParser,
+    get_parser,
 )
 
 from .snapshot_utils import digest, snapshot_form
@@ -311,6 +312,24 @@ def test_every_parser_has_a_large_case():
     assert all_parser_classes() - covered - set(LARGE_EXEMPT) == set()
     assert set(LARGE_EXEMPT) <= all_parser_classes()
     assert not set(LARGE_EXEMPT) & covered
+
+
+# Large cases whose file name does not resolve through `get_parser`: none
+LARGE_NOT_BY_FILENAME = frozenset()
+
+
+@pytest.mark.parametrize(
+    'parser_cls, filename',
+    [
+        pytest.param(case.values[0], case.values[1], id=case.id)
+        for case in LARGE_CASES
+        if case.id not in LARGE_NOT_BY_FILENAME
+    ])
+def test_large_case_parser_is_the_one_the_library_picks(
+        parser_cls, filename):
+    # A frozen file must be parsed by the class `get_parser` chooses for
+    # its name
+    assert get_parser(filename) is parser_cls
 
 
 def test_manifest_files_are_all_used():
