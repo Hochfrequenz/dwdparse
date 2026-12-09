@@ -9,6 +9,24 @@ def data_dir():
     return Path(os.path.dirname(__file__)) / 'data'
 
 
+@pytest.fixture(scope='session')
+def testdata_file():
+    from . import testdata
+
+    manifest = testdata.load_manifest()
+    entries = {e['filename']: e for e in manifest['files']}
+    cache = testdata.cache_dir()
+
+    def get(filename):
+        if filename not in entries:
+            raise KeyError(
+                f'{filename} is not in the test data manifest')
+        return testdata.fetch_file(
+            entries[filename], manifest['base_url'], cache)
+
+    return get
+
+
 def pytest_configure(config):
     # Dirty mock so we don't download the station list on every test run
     from dwdparse.stations import _converter
