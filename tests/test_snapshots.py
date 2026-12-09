@@ -1,4 +1,5 @@
 import importlib
+import json
 import sys
 
 import pytest
@@ -24,7 +25,7 @@ from dwdparse.parsers import (
     get_parser,
 )
 
-from .snapshot_utils import digest, snapshot_form
+from .snapshot_utils import digest, snapshot_form, typed_json
 from .testdata import STATION_LIST, load_manifest
 
 
@@ -153,7 +154,8 @@ def test_synop_json_fallback_matches_default_path(data_dir, monkeypatch):
         with pytest.raises(ImportError):
             import ijson  # noqa: F401
         fallback = _parse(*args)
-    assert fallback == default
+    # Compared as typed JSON, so that 1, 1.0 and True differ as well
+    assert typed_json(fallback) == typed_json(default)
 
 
 def test_radar_pyfive_fallback_matches_default_path(data_dir, monkeypatch):
@@ -168,7 +170,8 @@ def test_radar_pyfive_fallback_matches_default_path(data_dir, monkeypatch):
         with pytest.raises(ImportError):
             import h5py  # noqa: F401
         fallback = _parse(*args)
-    assert fallback == default
+    # Compared as typed JSON, so that 1, 1.0 and True differ as well
+    assert typed_json(fallback) == typed_json(default)
 
 
 def test_every_parser_has_a_small_case():
@@ -277,7 +280,7 @@ def test_large_file_digest(
 
 
 def _strings(value):
-    """Every string in `value`, unescaped, keys included."""
+    """Every string in plain `value`, unescaped, keys included."""
     if isinstance(value, str):
         yield value
     elif isinstance(value, dict):
@@ -301,8 +304,9 @@ def test_large_cap_snapshot_contains_no_warning_text(testdata_file):
         if _is_cap_text(name) and value
     ]
     assert texts
-    serialised = '\n'.join(_strings(
-        _large_digest(parser_cls, filename, kwargs, extra, testdata_file)))
+    # Through the typed JSON, so that strings inside typed values count
+    serialised = '\n'.join(_strings(json.loads(typed_json(
+        _large_digest(parser_cls, filename, kwargs, extra, testdata_file)))))
     for text in texts:
         assert text not in serialised
 
