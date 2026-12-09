@@ -8,8 +8,8 @@
 - Small fixtures (`tests/data/`): the full output of each parser is compared
   with a snapshot. Radar grids are summarised (shape, value range, hash).
 - Large files: real, full-size DWD files, frozen in the release assets of
-  [dwdparse-testdata](https://github.com/Hochfrequenz/dwdparse-testdata)
-  and pinned by SHA-256 in `testdata_manifest.json`. For each file the
+  [dwdparse-testdata](https://github.com/Hochfrequenz/dwdparse-testdata/releases/tag/v1)
+  (release `v1`) and pinned by SHA-256 in `testdata_manifest.json`. For each file the
   snapshot holds a digest: record count, one hash over all records, a
   per-field summary and the first and last records. These tests use the
   frozen real DWD station list instead of the five-station mock.
@@ -18,8 +18,11 @@
 
 ## Running
 
-    pytest                     # everything, large files included
-    pytest -m "not large"      # leave out the large-file tests
+    uv sync --all-extras       # once: create .venv with the locked dev tools
+    uv run pytest              # everything, large files included
+    uv run pytest -m "not large"   # leave out the tests marked `large`
+
+The pytest marker `large` marks every test that needs a frozen real file.
 
 The large files are downloaded once (about 154 MB), verified against the
 manifest and cached in `.cache/testdata/`. Set `DWDPARSE_TESTDATA_DIR` to use
@@ -30,7 +33,7 @@ never skipped.
 
 Only when a change in parser output is intended:
 
-    pytest --snapshot-update
+    uv run pytest --snapshot-update
 
 Then review the diff of `tests/__snapshots__/` before committing.
 
